@@ -1,0 +1,467 @@
+/* ── Base ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 440px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: #1a1a1a;
+  background: #f8f9fa;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #2d3748;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-row h1 {
+  margin-bottom: 0;
+}
+
+.header-row + .mode-toggle {
+  margin-top: 14px;
+}
+
+.btn-icon {
+  background: none;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 16px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-icon:hover {
+  background: #edf2f7;
+  color: #4a5568;
+}
+
+.btn-icon.spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #718096;
+  margin-bottom: 4px;
+  margin-top: 10px;
+}
+
+/* ── Mode toggle ── */
+.mode-toggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #cbd5e0;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 7px 0;
+  border: none;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #718096;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.mode-btn.active {
+  background: #4299e1;
+  color: #fff;
+}
+
+.mode-btn:not(.active):hover {
+  background: #edf2f7;
+}
+
+/* ── Inputs ── */
+input[type="text"],
+input[type="datetime-local"],
+textarea,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fff;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #4299e1;
+  box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.15);
+}
+
+textarea { resize: vertical; }
+
+/* ── Search / dropdown ── */
+.search-wrap {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #cbd5e0;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dropdown-item {
+  padding: 8px 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-item:last-child { border-bottom: none; }
+.dropdown-item:hover { background: #ebf8ff; }
+
+.dropdown-item .task-number {
+  font-weight: 600;
+  color: #2b6cb0;
+  margin-right: 6px;
+}
+
+.selected-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #ebf8ff;
+  border: 1px solid #bee3f8;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 6px;
+  color: #2b6cb0;
+}
+
+.selected-tag .remove-tag {
+  cursor: pointer;
+  font-weight: bold;
+  color: #e53e3e;
+  margin-left: 4px;
+}
+
+/* ── Buttons ── */
+.btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #4299e1;
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) { background: #3182ce; }
+
+.btn-danger {
+  background: #e53e3e;
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) { background: #c53030; }
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+.btn-secondary:hover:not(:disabled) { background: #cbd5e0; }
+
+.btn-full { width: 100%; margin-top: 14px; }
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.btn-row .btn { flex: 1; }
+
+/* ── Timer display ── */
+.elapsed {
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 20px 0;
+  color: #e53e3e;
+  letter-spacing: 2px;
+}
+
+.task-info {
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #4a5568;
+  margin-bottom: 6px;
+}
+
+.task-info .task-number {
+  font-weight: 600;
+  color: #2b6cb0;
+}
+
+/* ── Time row in review ── */
+.time-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.time-field {
+  flex: 1;
+}
+
+.time-field label {
+  margin-top: 0;
+}
+
+.duration-label {
+  text-align: center;
+  font-size: 12px;
+  color: #718096;
+  margin-top: 6px;
+}
+
+.quick-add-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.btn-sm {
+  padding: 4px 12px;
+  font-size: 12px;
+  border: 1px solid #cbd5e0;
+  background: #fff;
+  color: #4a5568;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-sm:hover {
+  background: #edf2f7;
+  border-color: #a0aec0;
+}
+
+/* ── Banners ── */
+.error-banner {
+  background: #fed7d7;
+  color: #c53030;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.success-banner {
+  background: #c6f6d5;
+  color: #276749;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 30px 10px;
+  color: #718096;
+}
+
+.empty-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+/* ── Review layout with timeline ── */
+body.wide { width: 680px; }
+
+.review-layout {
+  display: flex;
+  gap: 14px;
+}
+
+.review-form {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-timeline {
+  width: 200px;
+  flex-shrink: 0;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 12px;
+}
+
+.timeline-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.timeline-total {
+  font-size: 11px;
+  font-weight: 400;
+  color: #718096;
+}
+
+.timeline {
+  position: relative;
+  overflow-y: auto;
+  max-height: 460px;
+  padding-top: 8px;
+}
+
+/* ── Timeline hour grid ── */
+.hour-slot {
+  position: relative;
+  height: 60px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.hour-slot:last-child {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hour-label {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  font-size: 10px;
+  font-weight: 600;
+  color: #a0aec0;
+  background: #f8f9fa;
+  padding-right: 4px;
+  z-index: 2;
+}
+
+.quarter-line {
+  position: absolute;
+  left: 36px;
+  right: 0;
+  height: 0;
+  border-top: 1px dotted #edf2f7;
+}
+
+.quarter-line:nth-child(2) { top: 15px; }
+.quarter-line:nth-child(3) { top: 30px; }
+.quarter-line:nth-child(4) { top: 45px; }
+
+/* ── Timeline entry blocks ── */
+.entry-block {
+  position: absolute;
+  left: 38px;
+  right: 2px;
+  background: #bee3f8;
+  border: 1px solid #90cdf4;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-size: 9px;
+  color: #2b6cb0;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.entry-block .entry-label {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entry-block .entry-time {
+  font-size: 8px;
+  color: #4a90c4;
+  white-space: nowrap;
+}
+
+/* ── Timeline preview block ── */
+.preview-block {
+  position: absolute;
+  left: 38px;
+  right: 2px;
+  background: rgba(72, 187, 120, 0.2);
+  border: 2px dashed #48bb78;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-size: 9px;
+  color: #276749;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.preview-block .entry-label {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-block .entry-time {
+  font-size: 8px;
+  color: #38a169;
+  white-space: nowrap;
+}
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+
+.screen { animation: fadeIn 0.15s ease-in; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

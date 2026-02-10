@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="options.css">
+  <title>ServiceNow Time Tracker — Settings</title>
+</head>
+<body>
+  <div class="container">
+    <h1>ServiceNow Time Tracker Settings</h1>
+
+    <div class="field">
+      <label for="instance-url">ServiceNow Instance URL</label>
+      <input type="url" id="instance-url" placeholder="https://yourcompany.service-now.com">
+      <span class="hint">The base URL of your ServiceNow instance (no trailing slash).</span>
+    </div>
+
+    <div class="field">
+      <label for="table-name">Time Table Name</label>
+      <input type="text" id="table-name" placeholder="task_time_worked">
+      <span class="hint">The ServiceNow table used for time entries. Default: <code>task_time_worked</code></span>
+    </div>
+
+    <div class="field">
+      <label for="default-category">Default Category</label>
+      <input type="text" id="default-category" placeholder="">
+      <span class="hint">Optional. Pre-selected category value when starting a timer.</span>
+    </div>
+
+    <div class="field">
+      <label for="shift-start">Shift Start</label>
+      <input type="time" id="shift-start" value="07:00">
+      <span class="hint">Start of your workday for the timeline view. Default: <code>07:00</code></span>
+    </div>
+
+    <div class="field">
+      <label for="shift-end">Shift End</label>
+      <input type="time" id="shift-end" value="18:00">
+      <span class="hint">End of your workday for the timeline view. Default: <code>18:00</code></span>
+    </div>
+
+    <div id="status" class="status hidden"></div>
+
+    <button id="btn-save" class="btn btn-primary">Save Settings</button>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

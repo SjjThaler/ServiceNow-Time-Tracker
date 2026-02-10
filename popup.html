@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=460">
+  <link rel="stylesheet" href="popup.css">
+  <title>SN Time Tracker</title>
+</head>
+<body>
+  <!-- ── Banners ── -->
+  <div id="error-banner" class="error-banner hidden"></div>
+  <div id="success-banner" class="success-banner hidden"></div>
+
+  <!-- ── Not configured state ── -->
+  <div id="screen-setup-required" class="screen hidden">
+    <div class="empty-state">
+      <div class="empty-icon">&#9881;</div>
+      <p>ServiceNow instance URL not configured.</p>
+      <button id="btn-open-settings" class="btn btn-primary">Open Settings</button>
+    </div>
+  </div>
+
+  <!-- ── Screen 1: Setup (idle) ── -->
+  <div id="screen-setup" class="screen hidden">
+    <div class="header-row">
+      <h1>Track Time</h1>
+      <button id="btn-refresh" class="btn-icon" title="Refresh data">&#x21bb;</button>
+    </div>
+
+    <div class="mode-toggle">
+      <button id="btn-mode-task" class="mode-btn active">With Task</button>
+      <button id="btn-mode-no-task" class="mode-btn">Without Task</button>
+    </div>
+
+    <div id="task-section">
+      <label for="task-select">Task</label>
+      <div class="search-wrap">
+        <input type="text" id="task-search" placeholder="Search tasks..." autocomplete="off">
+        <div id="task-dropdown" class="dropdown hidden"></div>
+      </div>
+      <div id="selected-task" class="selected-tag hidden"></div>
+    </div>
+
+    <label for="category-select">Category</label>
+    <select id="category-select">
+      <option value="">Loading...</option>
+    </select>
+
+    <div id="company-section" class="hidden">
+      <label>Company</label>
+      <div class="search-wrap">
+        <input type="text" id="company-search" placeholder="Search companies..." autocomplete="off">
+        <div id="company-dropdown" class="dropdown hidden"></div>
+      </div>
+      <div id="selected-company" class="selected-tag hidden"></div>
+    </div>
+
+    <div id="billing-section">
+      <label for="billing-select">Billing Type</label>
+      <select id="billing-select">
+        <option value="">Loading...</option>
+      </select>
+    </div>
+
+    <label for="comment-input">Comment</label>
+    <textarea id="comment-input" rows="2" placeholder="What are you working on?" lang="de" spellcheck="true"></textarea>
+
+    <div class="btn-row">
+      <button id="btn-start" class="btn btn-primary" disabled>Start Timer</button>
+      <button id="btn-manual" class="btn btn-secondary" disabled>Manual Entry</button>
+    </div>
+  </div>
+
+  <!-- ── Screen 2: Timer running ── -->
+  <div id="screen-running" class="screen hidden">
+    <h1>Timer Running</h1>
+    <div id="running-task-info" class="task-info"></div>
+    <div id="elapsed-time" class="elapsed">00:00:00</div>
+    <button id="btn-stop" class="btn btn-danger btn-full">Stop Timer</button>
+  </div>
+
+  <!-- ── Screen 3: Review & Submit ── -->
+  <div id="screen-review" class="screen hidden">
+    <div class="review-layout">
+      <div class="review-form">
+        <h1>Review &amp; Submit</h1>
+        <div id="review-task-info" class="task-info"></div>
+
+        <label for="review-category">Category</label>
+        <select id="review-category"></select>
+
+        <div id="review-company-section" class="hidden">
+          <label>Company</label>
+          <div id="review-company-info" class="task-info"></div>
+        </div>
+
+        <div id="review-billing-section" class="hidden">
+          <label for="review-billing">Billing Type</label>
+          <select id="review-billing"></select>
+        </div>
+
+        <label for="review-comment">Comment</label>
+        <textarea id="review-comment" rows="2" lang="de" spellcheck="true"></textarea>
+
+        <div class="time-row">
+          <div class="time-field">
+            <label for="review-start">Start</label>
+            <input type="datetime-local" id="review-start" step="1">
+          </div>
+          <div class="time-field">
+            <label for="review-end">End</label>
+            <input type="datetime-local" id="review-end" step="1">
+          </div>
+        </div>
+        <div class="quick-add-row">
+          <button class="btn btn-sm" data-add-minutes="15">+15m</button>
+          <button class="btn btn-sm" data-add-minutes="30">+30m</button>
+          <button class="btn btn-sm" data-add-minutes="60">+1h</button>
+        </div>
+        <div id="review-duration" class="duration-label"></div>
+
+        <div class="btn-row">
+          <button id="btn-discard" class="btn btn-secondary">Discard</button>
+          <button id="btn-submit" class="btn btn-primary">Submit</button>
+        </div>
+      </div>
+
+      <div class="review-timeline">
+        <h2 class="timeline-title">Today <span id="timeline-total" class="timeline-total"></span></h2>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
